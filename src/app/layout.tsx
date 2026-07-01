@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { EngagementWidgets } from "@/components/layout/EngagementWidgets";
@@ -14,7 +14,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const poppins = Poppins({
+const outfit = Outfit({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-heading",
@@ -66,8 +66,8 @@ export default function RootLayout({
   const schema = generateOrganizationSchema();
 
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <head>
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

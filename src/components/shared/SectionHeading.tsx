@@ -25,25 +25,28 @@ export function SectionHeading({
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={cn(centered && "text-center", "mb-12 md:mb-16", className)}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className={cn(centered && "text-center", "mb-14 md:mb-20", className)}
     >
       {badge && (
-        <span
-          className={cn(
-            "inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border",
-            light
-              ? "bg-white/10 text-white/90 border-white/20"
-              : "bg-secondary/8 text-secondary border-secondary/15"
-          )}
-        >
-          <span className={cn("w-1.5 h-1.5 rounded-full", light ? "bg-accent" : "bg-secondary")} />
-          {badge}
-        </span>
+        <div className={cn("inline-block", centered && "mx-auto")}>
+          <span
+            className={cn(
+              "inline-flex items-center gap-2.5 mb-6 px-5 py-1.5 rounded-full text-[10px] font-extrabold tracking-[0.14em] uppercase border transition-all duration-300",
+              light
+                ? "bg-white/10 text-white border-white/20"
+                : "bg-primary/5 text-primary border-primary/10"
+            )}
+          >
+            <span className={cn("w-2 h-2 rounded-full", light ? "bg-accent" : "bg-accent animate-pulse")} />
+            {badge}
+          </span>
+        </div>
       )}
       <h2
         className={cn(
-          "font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15]",
+          "font-heading text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.05] max-w-4xl",
+          centered && "mx-auto",
           light ? "text-white" : "text-primary"
         )}
       >
@@ -51,17 +54,17 @@ export function SectionHeading({
       </h2>
       <div
         className={cn(
-          "mt-4 h-1 rounded-full",
+          "mt-8 h-[2px] rounded-full",
           centered && "mx-auto",
-          light ? "w-16 bg-white/30" : "w-16 bg-gradient-to-r from-secondary to-accent"
+          light ? "w-20 bg-white/40" : "w-16 bg-accent"
         )}
       />
       {subtitle && (
         <p
           className={cn(
-            "mt-5 text-base md:text-lg max-w-2xl leading-relaxed",
+            "mt-8 text-lg md:text-xl max-w-2xl leading-relaxed font-medium",
             centered && "mx-auto",
-            light ? "text-white/65" : "text-text-muted"
+            light ? "text-white/70" : "text-text-muted"
           )}
         >
           {subtitle}

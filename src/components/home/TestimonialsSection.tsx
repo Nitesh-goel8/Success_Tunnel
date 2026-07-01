@@ -1,131 +1,99 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { testimonials } from "@/constants/testimonials";
+import { cn } from "@/lib/utils";
 
 export function TestimonialsSection() {
-  const [active, setActive] = useState(0);
-  const current = testimonials[active];
-
-  const next = () => setActive((prev) => (prev + 1) % testimonials.length);
-  const prev = () => setActive((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-
   return (
-    <section className="section-padding bg-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
+    <section className="py-24 md:py-32 bg-primary relative overflow-hidden">
+      {/* Decorative Branding */}
+      <div className="absolute top-0 right-0 p-20 opacity-[0.02] pointer-events-none">
+        <h2 className="text-[15rem] font-bold font-heading leading-none text-white">TRUST</h2>
+      </div>
 
-      <div className="container-custom relative">
+      <div className="container-custom relative z-10">
         <SectionHeading
-          badge="Testimonials"
-          title="Loved by 15,000+ Clients"
-          subtitle="Don't take our word for it — hear from the people we've helped succeed."
+          badge="Global Endorsements"
+          title="Verified Outcomes. Unrivaled Trust."
+          subtitle="Join 15,000+ high-net-worth individuals and enterprises who have successfully navigated their tunnel to growth."
+          light
+          centered={false}
+          className="max-w-3xl"
         />
 
-        <div className="grid lg:grid-cols-5 gap-8 items-center">
-          {/* Featured testimonial */}
-          <div className="lg:col-span-3">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.4 }}
-                className="relative rounded-3xl border border-border bg-gradient-to-br from-card to-background p-8 md:p-10 card-shadow-lg"
-              >
-                <Quote className="absolute top-8 right-8 h-16 w-16 text-secondary/8" />
-                <div className="flex gap-1 mb-6">
-                  {Array.from({ length: current.rating }).map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-warning text-warning" />
-                  ))}
-                </div>
-                <p className="text-lg md:text-xl text-primary leading-relaxed font-medium mb-8 relative z-10">
-                  &ldquo;{current.content}&rdquo;
-                </p>
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="relative w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-secondary/20">
-                      <Image src={current.image} alt={current.name} fill className="object-cover" sizes="56px" />
-                    </div>
-                    <div>
-                      <div className="font-heading font-semibold text-primary">{current.name}</div>
-                      <div className="text-sm text-text-muted">{current.role}, {current.company}</div>
-                    </div>
-                  </div>
-                  <span className="px-4 py-1.5 rounded-full text-xs font-semibold bg-secondary/10 text-secondary">
-                    {current.service}
-                  </span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="flex items-center justify-between mt-6">
-              <div className="flex gap-2">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActive(i)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      i === active ? "w-8 bg-secondary" : "w-2 bg-border hover:bg-secondary/40"
-                    }`}
-                    aria-label={`Go to testimonial ${i + 1}`}
-                  />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {testimonials.map((t, index) => (
+            <motion.div
+              key={t.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className={cn(
+                "group relative p-8 rounded-[2.5rem] bg-white/5 border border-white/10 hover:bg-white/10 hover:border-accent/30 transition-all duration-500",
+                index === 1 && "md:translate-y-8" // Adding some visual rhythm
+              )}
+            >
+              <Quote className="absolute top-8 right-8 h-8 w-8 text-white/5 group-hover:text-accent/20 transition-colors" />
+              
+              <div className="flex gap-1 mb-6">
+                {[...Array(t.rating)].map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-accent text-accent" />
                 ))}
               </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={prev}
-                  className="w-10 h-10 rounded-xl border border-border flex items-center justify-center hover:bg-secondary/10 hover:border-secondary/30 transition-colors"
-                  aria-label="Previous testimonial"
-                >
-                  <ChevronLeft className="h-5 w-5 text-primary" />
-                </button>
-                <button
-                  onClick={next}
-                  className="w-10 h-10 rounded-xl border border-border flex items-center justify-center hover:bg-secondary/10 hover:border-secondary/30 transition-colors"
-                  aria-label="Next testimonial"
-                >
-                  <ChevronRight className="h-5 w-5 text-primary" />
-                </button>
-              </div>
-            </div>
-          </div>
 
-          {/* Side cards */}
-          <div className="lg:col-span-2 space-y-3">
-            {testimonials.slice(0, 4).map((t, i) => (
-              <button
-                key={t.id}
-                onClick={() => setActive(i)}
-                className={`w-full text-left rounded-2xl border p-4 transition-all duration-300 ${
-                  active === i
-                    ? "border-secondary/40 bg-secondary/5 shadow-md shadow-secondary/10"
-                    : "border-border bg-card hover:border-secondary/20 hover:bg-secondary/[0.02]"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="relative w-10 h-10 rounded-xl overflow-hidden shrink-0">
-                    <Image src={t.image} alt={t.name} fill className="object-cover" sizes="40px" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-heading font-semibold text-sm text-primary truncate">{t.name}</div>
-                    <div className="text-xs text-text-muted truncate">{t.service}</div>
-                  </div>
-                  <div className="ml-auto flex gap-0.5 shrink-0">
-                    {Array.from({ length: t.rating }).map((_, j) => (
-                      <Star key={j} className="h-3 w-3 fill-warning text-warning" />
-                    ))}
+              <p className="text-white/80 leading-relaxed text-sm md:text-base font-medium mb-10 italic">
+                &ldquo;{t.content}&rdquo;
+              </p>
+
+              <div className="flex items-center gap-4 pt-6 border-t border-white/10">
+                <div className="relative w-12 h-12 rounded-2xl overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                  <Image src={t.image} alt={t.name} fill className="object-cover" sizes="48px" />
+                </div>
+                <div>
+                  <div className="font-heading font-bold text-white text-sm">{t.name}</div>
+                  <div className="text-[10px] text-white/40 font-extrabold uppercase tracking-widest">
+                    {t.role} · {t.company}
                   </div>
                 </div>
-              </button>
-            ))}
-          </div>
+              </div>
+
+              <div className="absolute bottom-6 right-8">
+                <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-accent opacity-0 group-hover:opacity-100 transition-opacity">
+                  {t.service}
+                </span>
+              </div>
+            </motion.div>
+          ))}
         </div>
+
+        {/* Global Stats Footer inside Testimonials */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="mt-24 pt-12 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+        >
+           <div>
+              <p className="text-3xl font-heading font-extrabold text-white mb-1">98%</p>
+              <p className="text-[9px] text-white/40 font-extrabold uppercase tracking-widest">Success Rate</p>
+           </div>
+           <div>
+              <p className="text-3xl font-heading font-extrabold text-white mb-1">12+</p>
+              <p className="text-[9px] text-white/40 font-extrabold uppercase tracking-widest">Global Hubs</p>
+           </div>
+           <div>
+              <p className="text-3xl font-heading font-extrabold text-white mb-1">$450M</p>
+              <p className="text-[9px] text-white/40 font-extrabold uppercase tracking-widest">Client Gains</p>
+           </div>
+           <div>
+              <p className="text-3xl font-heading font-extrabold text-white mb-1">15k+</p>
+              <p className="text-[9px] text-white/40 font-extrabold uppercase tracking-widest">Direct Clients</p>
+           </div>
+        </motion.div>
       </div>
     </section>
   );

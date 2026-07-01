@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { X, Sparkles } from "lucide-react";
+import { X, Trophy } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function AnnouncementBar() {
@@ -16,18 +16,19 @@ export function AnnouncementBar() {
   if (!visible) return null;
 
   return (
-    <div className="relative z-[60] bg-gradient-to-r from-secondary to-accent text-white text-sm">
-      <div className="container-custom flex items-center justify-center gap-2 py-2.5 pr-10">
-        <Sparkles className="h-4 w-4 shrink-0 animate-pulse" />
+    <div className="relative z-[60] bg-primary text-white text-[11px] font-bold uppercase tracking-[0.1em]">
+      <div className="container-custom flex items-center justify-center gap-3 py-3 pr-12">
+        <Trophy className="h-3.5 w-3.5 text-accent" />
         <p className="text-center">
-          <span className="font-semibold">Free 30-min consultation</span>
-          <span className="hidden sm:inline"> — no obligation, expert advice tailored to you.</span>
+          <span className="text-white/60">New for July 2026:</span>
           {" "}
+          <span>Private Wealth Advisory Protocol Live</span>
+          {" - "}
           <Link
             href={siteConfig.links.consultation}
-            className="underline underline-offset-2 font-semibold hover:text-white/90"
+            className="text-accent hover:underline underline-offset-4"
           >
-            Book now →
+            Access Briefing →
           </Link>
         </p>
         <button
@@ -35,10 +36,10 @@ export function AnnouncementBar() {
             setVisible(false);
             sessionStorage.setItem("announcement-dismissed", "true");
           }}
-          className="absolute right-4 p-1 rounded-lg hover:bg-white/20 transition-colors"
+          className="absolute right-4 p-1 rounded-lg hover:bg-white/10 transition-colors"
           aria-label="Dismiss announcement"
         >
-          <X className="h-4 w-4" />
+          <X className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

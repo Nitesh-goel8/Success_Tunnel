@@ -1,18 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function FloatingWhatsApp() {
   const [showTooltip, setShowTooltip] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith("/admin");
 
   useEffect(() => {
-    setIsAdmin(window.location.pathname.startsWith("/admin"));
     const timer = setTimeout(() => setShowTooltip(true), 3000);
-    const hideTimer = setTimeout(() => setShowTooltip(false), 8000);
+    const hideTimer = setTimeout(() => setShowTooltip(false), 12000);
     return () => {
       clearTimeout(timer);
       clearTimeout(hideTimer);
@@ -29,10 +30,10 @@ export function FloatingWhatsApp() {
             initial={{ opacity: 0, x: 20, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 20, scale: 0.9 }}
-            className="bg-white rounded-2xl shadow-xl px-4 py-3 text-sm max-w-[200px] border border-border"
+            className="bg-primary rounded-2xl shadow-2xl px-5 py-4 text-sm max-w-[220px] border border-white/10"
           >
-            <p className="font-semibold text-primary">Need help?</p>
-            <p className="text-text-muted text-xs mt-0.5">Chat with us on WhatsApp — we reply within minutes!</p>
+            <p className="font-bold text-accent text-xs uppercase tracking-widest mb-1">Elite Protocol</p>
+            <p className="text-white/80 text-[11px] leading-relaxed font-medium">Connect directly with priority support for executive briefings.</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -41,13 +42,13 @@ export function FloatingWhatsApp() {
         href={siteConfig.links.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 hover:scale-110 transition-transform duration-300"
-        aria-label="Chat on WhatsApp"
+        className="group relative flex items-center justify-center w-14 h-14 rounded-2xl bg-primary text-white shadow-2xl shadow-primary/20 hover:scale-110 transition-all duration-300 border border-white/10"
+        aria-label="Priority Chat on WhatsApp"
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
       >
-        <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20" />
-        <MessageCircle className="h-7 w-7 relative z-10" />
+        <span className="absolute inset-0 rounded-2xl bg-accent animate-ping opacity-10" />
+        <MessageCircle className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
       </a>
     </div>
   );
